@@ -1,0 +1,17 @@
+{
+  "currency": "INR",
+  "coins": [
+    { "id": "coins_5k",   "coins": 5000,   "price": 49 },
+    { "id": "coins_15k",  "coins": 15000,  "price": 129 },
+    { "id": "coins_40k",  "coins": 40000,  "price": 299 },
+    { "id": "coins_100k", "coins": 100000, "price": 649 }
+  ],
+  "ranks": [
+    { "id": "VIP",    "name": "VIP",    "price": 199,  "color": "#55ff55", "perks": ["VIP chat prefix", "Coloured chat", "3 homes", "Exclusive VIP kit"] },
+    { "id": "VIP+",   "name": "VIP+",   "price": 399,  "color": "#55ff55", "perks": ["Everything in VIP", "4 homes", "Priority queue"] },
+    { "id": "MVP",    "name": "MVP",    "price": 699,  "color": "#55ffff", "perks": ["Everything in VIP+", "5 homes", "Monthly crate key"] },
+    { "id": "MVP+",   "name": "MVP+",   "price": 999,  "color": "#55ffff", "perks": ["Everything in MVP", "6 homes", "Extra cosmetics"] },
+    { "id": "LEGEND", "name": "LEGEND", "price": 1499, "color": "#ff55ff", "perks": ["Everything in MVP+", "Unlimited homes", "Legend cosmetics"] },
+    { "id": "HERO",   "name": "HERO",   "price": 2499, "color": "#ffaa00", "perks": ["Everything in LEGEND", "Hero prefix", "Top cosmetic set"] }
+  ]
+}

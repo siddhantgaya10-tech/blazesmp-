@@ -1,0 +1,26 @@
+# docker compose up -d   (put your values in .env first; DB_HOST must be "db" for this file)
+services:
+  db:
+    image: mariadb:11
+    restart: always
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MARIADB_DATABASE: ${DB_NAME}
+      MARIADB_USER: ${DB_USER}
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+    volumes: [dbdata:/var/lib/mysql]
+    # Uncomment ONLY if the Minecraft server runs on another machine, and firewall port 3306 to that machine's IP:
+    # ports: ["3306:3306"]
+  store:
+    build: .
+    restart: always
+    env_file: .env
+    environment: { DB_HOST: db }
+    depends_on: [db]
+  caddy:
+    image: caddy:2
+    restart: always
+    ports: ["80:80", "443:443"]
+    volumes: [./deploy/Caddyfile.docker:/etc/caddy/Caddyfile:ro, caddydata:/data]
+    depends_on: [store]
+volumes: { dbdata: {}, caddydata: {} }
